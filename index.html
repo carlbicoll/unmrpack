@@ -5,53 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>unmrpack - .mrpack to ZIP converter</title>
   <meta name="description" content="unmrpack converts a Modrinth .mrpack modpack into a standard ZIP in your browser. Mods are downloaded, hash-checked, and packed with overrides.">
+  <meta name="theme-color" content="#f5f5f4">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#converter">Skip to converter</a>
 
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="unmrpack home">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="28" height="28">
-          <rect class="brand-symbol-bg" width="32" height="32" rx="8"/>
-          <path class="brand-symbol-fg" d="M16 7v12.5m0 0-5-4.8m5 4.8 5-4.8"/>
-          <path class="brand-symbol-fg" d="M9.5 24.5h13"/>
+  <div class="page">
+    <header class="site-header enter" style="--enter-index: 0">
+      <a class="brand" href="#" aria-label="unmrpack home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v11"/>
+            <path d="m7 10.5 5 5 5-5"/>
+            <path d="M5 20h14"/>
+          </svg>
+        </span>
+        <span class="brand-text">unmrpack</span>
+      </a>
+      <span class="header-note">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/>
+          <path d="m9 12 2 2 4-4"/>
         </svg>
+        <span>Runs in your browser</span>
       </span>
-      <span class="brand-text">unmrpack</span>
-    </a>
-    <span class="header-note"><span class="status-dot" aria-hidden="true"></span> Runs in your browser</span>
-  </header>
+    </header>
 
-  <main>
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="hero-copy">
-        <h1 id="hero-heading">Turn a <span class="file-tag">.mrpack</span> into a plain ZIP.</h1>
-        <p class="lede">A .mrpack holds links and overrides, not the mods. This tool downloads each listed file, checks its hashes, and builds one ZIP on your device.</p>
-        <dl class="facts" aria-label="What the converter does">
-          <div>
-            <dt>Stays local</dt>
-            <dd>No upload. Your pack and the finished ZIP stay in this tab.</dd>
-          </div>
-          <div>
-            <dt>Checked</dt>
-            <dd>Every download must match the SHA-512 and SHA-1 hashes in the manifest.</dd>
-          </div>
-          <div>
-            <dt>Your call</dt>
-            <dd>Pick the client or server layout, and choose whether to include optional files.</dd>
-          </div>
-        </dl>
-      </div>
+    <main>
+      <section class="hero">
+        <h1 class="enter" style="--enter-index: 1">Turn a <span class="file-tag">.mrpack</span> into a <span class="accent-word">plain ZIP</span>.</h1>
+        <p class="lede enter" style="--enter-index: 2">A .mrpack holds links and overrides, not the mods. This tool downloads each listed file, checks its hashes, and builds one ZIP on your device.</p>
+      </section>
 
-      <section class="converter-card" id="converter" aria-labelledby="converter-heading">
+      <section class="converter-card enter" id="converter" aria-labelledby="converter-heading" style="--enter-index: 3">
         <div class="card-top">
-          <div>
-            <h2 id="converter-heading">Convert a pack</h2>
-          </div>
-          <span class="local-badge">On device</span>
+          <h2 id="converter-heading">Convert a pack</h2>
+          <span class="card-chip">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span>On device</span>
+          </span>
         </div>
 
         <div id="messageBox" class="message" role="alert" hidden>
@@ -59,202 +56,223 @@
           <p id="messageText"></p>
         </div>
 
-        <div id="pickStage">
-          <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-controls="fileInput" aria-label="Choose a .mrpack file">
-            <input type="file" id="fileInput" accept=".mrpack,application/x-modrinth-modpack+zip,application/zip,application/octet-stream" hidden>
-            <div class="drop-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <div class="stages">
+          <div id="pickStage" class="stage">
+            <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-controls="fileInput" aria-label="Choose a .mrpack file">
+              <input type="file" id="fileInput" accept=".mrpack,application/x-modrinth-modpack+zip,application/zip,application/octet-stream" hidden>
+              <svg class="drop-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 15V4"/>
                 <path d="m7.5 8.5 4.5-4.5 4.5 4.5"/>
                 <path d="M4 15.5v2.2A2.3 2.3 0 0 0 6.3 20h11.4a2.3 2.3 0 0 0 2.3-2.3v-2.2"/>
               </svg>
+              <p class="drop-title" id="dropTitle">Drop your .mrpack here</p>
+              <p class="drop-sub">or <span class="browse-text">choose a file</span></p>
+              <p class="drop-note">One file at a time. Nothing leaves your browser.</p>
             </div>
-            <p class="drop-title" id="dropTitle">Drop your .mrpack here</p>
-            <p class="drop-sub">or <span class="browse-text">choose a file</span></p>
-            <p class="drop-note">One file at a time. Nothing leaves your browser.</p>
-          </div>
-        </div>
-
-        <div id="loadedPanel" hidden>
-          <div class="file-row">
-            <div class="file-icon" aria-hidden="true">MR</div>
-            <div class="file-info">
-              <p id="loadedName" class="file-name"></p>
-              <p id="loadedSize" class="file-size"></p>
-            </div>
-            <button type="button" id="changeFileBtn" class="text-btn">Change file</button>
           </div>
 
-          <div class="pack-card">
-            <div class="pack-title-row">
-              <h3 id="packName" class="pack-name" tabindex="-1"></h3>
-              <span id="packVersion" class="version-chip" hidden></span>
-            </div>
-            <p id="packSummary" class="pack-summary" hidden></p>
-            <div id="packMeta" class="chip-row"></div>
-          </div>
-
-          <fieldset id="optionsFieldset" class="options">
-            <legend class="sr-only">Conversion options</legend>
-
-            <div class="option-block">
-              <span class="option-label" id="sideLabel">Target side</span>
-              <div class="segmented" role="radiogroup" aria-labelledby="sideLabel">
-                <label class="segment">
-                  <input type="radio" name="side" value="client" checked>
-                  <span>Client</span>
-                </label>
-                <label class="segment">
-                  <input type="radio" name="side" value="server">
-                  <span>Server</span>
-                </label>
-              </div>
-              <p class="option-hint">Client is for playing. Server is for a dedicated server.</p>
-            </div>
-
-            <label class="switch-row" for="includeOptional">
-              <span class="switch-copy">
-                <span class="option-label">Include optional files</span>
-                <span class="option-hint">Adds files the pack marks as optional.</span>
+          <div id="loadedPanel" class="stage" hidden>
+            <div class="file-row">
+              <span class="file-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/>
+                  <path d="M12 22V12"/>
+                  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/>
+                  <path d="m7.5 4.27 9 5.15"/>
+                </svg>
               </span>
-              <input type="checkbox" id="includeOptional" class="switch-input" checked>
-              <span class="switch" aria-hidden="true"></span>
-            </label>
-          </fieldset>
-
-          <div class="stats-row" aria-label="Pack preview">
-            <div class="stat">
-              <span class="stat-value" id="statFiles">0</span>
-              <span class="stat-label" id="filesLabel">Client files</span>
+              <div class="file-info">
+                <p id="loadedName" class="file-name"></p>
+                <p id="loadedSize" class="file-size"></p>
+              </div>
+              <button type="button" id="changeFileBtn" class="text-btn">Change file</button>
             </div>
-            <div class="stat">
-              <span class="stat-value" id="statOverrides">0</span>
-              <span class="stat-label">Override files</span>
+
+            <div class="pack-block">
+              <div class="pack-title-row">
+                <h3 id="packName" class="pack-name" tabindex="-1"></h3>
+                <span id="packVersion" class="version-chip" hidden></span>
+              </div>
+              <p id="packSummary" class="pack-summary" hidden></p>
+              <div id="packMeta" class="chip-row"></div>
             </div>
-            <div class="stat">
-              <span class="stat-value" id="statSize">0 B</span>
-              <span class="stat-label">Download size</span>
+
+            <fieldset id="optionsFieldset" class="options">
+              <legend class="sr-only">Conversion options</legend>
+
+              <div class="option-block">
+                <span class="option-label" id="sideLabel">Target side</span>
+                <div class="segmented" role="radiogroup" aria-labelledby="sideLabel">
+                  <label class="segment">
+                    <input type="radio" name="side" value="client" checked>
+                    <span>Client</span>
+                  </label>
+                  <label class="segment">
+                    <input type="radio" name="side" value="server">
+                    <span>Server</span>
+                  </label>
+                </div>
+                <p class="option-hint">Client is for playing. Server is for a dedicated server.</p>
+              </div>
+
+              <label class="switch-row" for="includeOptional">
+                <span class="switch-copy">
+                  <span class="option-label">Include optional files</span>
+                  <span class="option-hint">Adds files the pack marks as optional.</span>
+                </span>
+                <input type="checkbox" id="includeOptional" class="switch-input" checked>
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+            </fieldset>
+
+            <div class="stats-row" aria-label="Pack preview">
+              <div class="stat">
+                <span class="stat-value" id="statFiles">0</span>
+                <span class="stat-label" id="filesLabel">Client files</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="statOverrides">0</span>
+                <span class="stat-label">Override files</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="statSize">0 B</span>
+                <span class="stat-label">Download size</span>
+              </div>
             </div>
-          </div>
-          <p id="selectionHint" class="selection-hint"></p>
+            <p id="selectionHint" class="selection-hint"></p>
 
-          <button type="button" id="convertBtn" class="primary-btn" disabled>
-            Convert to ZIP
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14"/>
-              <path d="m13 6 6 6-6 6"/>
-            </svg>
-          </button>
-          <p class="fine-print">Mod files download straight from their listed hosts to your browser.</p>
-        </div>
-
-        <div id="progressPanel" class="progress-panel" hidden>
-          <div class="progress-head">
-            <p id="progressTitle" class="progress-title">Preparing conversion…</p>
-            <span id="progressPercent" class="progress-percent">0%</span>
-          </div>
-          <div id="progressBar" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Conversion progress">
-            <div id="progressFill" class="progress-fill"></div>
-          </div>
-          <p id="progressDetail" class="progress-detail"></p>
-          <p id="progressPath" class="progress-path"></p>
-          <div class="progress-actions">
-            <button type="button" id="cancelBtn" class="secondary-btn">Cancel</button>
-          </div>
-        </div>
-
-        <div id="resultPanel" class="result-panel" hidden>
-          <div class="result-head">
-            <div class="result-icon" aria-hidden="true">
-              <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m5 12.5 4.5 4.5L19 7.5"/>
+            <button type="button" id="convertBtn" class="primary-btn convert-btn" disabled>
+              <span>Convert to ZIP</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
               </svg>
-              <svg class="icon-warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 8v5"/>
-                <path d="M12 16.5v.1"/>
-                <path d="M10.3 4.6 3.1 17a2 2 0 0 0 1.7 3h14.4a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0Z"/>
-              </svg>
+            </button>
+            <p class="fine-print">Mod files download straight from their listed hosts to your browser.</p>
+          </div>
+
+          <div id="progressPanel" class="stage progress-panel" hidden>
+            <div class="progress-head">
+              <p id="progressTitle" class="progress-title">Preparing conversion…</p>
+              <span id="progressPercent" class="progress-percent">0%</span>
             </div>
-            <div>
-              <h3 id="resultTitle">Your ZIP is ready</h3>
-              <p id="resultMessage" class="result-message"></p>
+            <div id="progressBar" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Conversion progress">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <p id="progressDetail" class="progress-detail"></p>
+            <p id="progressPath" class="progress-path"></p>
+            <div class="progress-actions">
+              <button type="button" id="cancelBtn" class="secondary-btn">Cancel</button>
             </div>
           </div>
 
-          <div class="result-stats" aria-label="Conversion summary">
-            <div class="stat">
-              <span class="stat-value" id="resultDownloaded">0</span>
-              <span class="stat-label">Downloaded</span>
+          <div id="resultPanel" class="stage result-panel" hidden>
+            <div class="result-head">
+              <span class="result-icon" aria-hidden="true">
+                <svg class="icon-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+                <svg class="icon-warning" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 8v5"/>
+                  <path d="M12 16.5v.1"/>
+                  <path d="M10.3 4.6 3.1 17a2 2 0 0 0 1.7 3h14.4a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0Z"/>
+                </svg>
+              </span>
+              <div>
+                <h3 id="resultTitle">Your ZIP is ready</h3>
+                <p id="resultMessage" class="result-message"></p>
+              </div>
             </div>
-            <div class="stat">
-              <span class="stat-value" id="resultOverrides">0</span>
-              <span class="stat-label">Overrides</span>
+
+            <div class="result-stats" aria-label="Conversion summary">
+              <div class="stat">
+                <span class="stat-value" id="resultDownloaded">0</span>
+                <span class="stat-label">Downloaded</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="resultOverrides">0</span>
+                <span class="stat-label">Overrides</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="resultSkipped">0</span>
+                <span class="stat-label">Skipped</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value" id="resultFailed">0</span>
+                <span class="stat-label">Failed</span>
+              </div>
             </div>
-            <div class="stat">
-              <span class="stat-value" id="resultSkipped">0</span>
-              <span class="stat-label">Skipped</span>
+
+            <div id="failureBox" class="failure-box" hidden>
+              <p class="failure-title">Files that could not be added</p>
+              <ul id="failureList" class="failure-list"></ul>
             </div>
-            <div class="stat">
-              <span class="stat-value" id="resultFailed">0</span>
-              <span class="stat-label">Failed</span>
+
+            <div class="panel-actions">
+              <a id="downloadBtn" class="primary-btn" href="#" download>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 4v11"/>
+                  <path d="m7 10.5 5 5 5-5"/>
+                  <path d="M5 20h14"/>
+                </svg>
+                <span>Download ZIP</span>
+              </a>
+              <button type="button" id="againBtn" class="secondary-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                  <path d="M3 3v5h5"/>
+                </svg>
+                <span>Convert another pack</span>
+              </button>
             </div>
+            <p class="download-name">Saved as <span id="downloadFileName"></span></p>
           </div>
-
-          <a id="downloadBtn" class="primary-btn download-btn" href="#" download>
-            Download ZIP
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 4v11"/>
-              <path d="m7 10.5 5 5 5-5"/>
-              <path d="M5 20h14"/>
-            </svg>
-          </a>
-          <p class="download-name">Saved as <span id="downloadFileName"></span></p>
-
-          <div id="failureBox" class="failure-box" hidden>
-            <p class="failure-title">Files that could not be added</p>
-            <ul id="failureList" class="failure-list"></ul>
-          </div>
-
-          <button type="button" id="againBtn" class="secondary-btn">Convert another pack</button>
         </div>
       </section>
-    </section>
 
-    <section class="steps" aria-labelledby="how-heading">
-      <div class="steps-intro">
+      <section class="how enter" aria-labelledby="how-heading" style="--enter-index: 4">
         <h2 id="how-heading">What the converter does</h2>
-        <p>A .mrpack is a ZIP that holds links and overrides, not the mod files. Renaming it to .zip only reveals those links. This tool adds the real files.</p>
-      </div>
-      <ol class="step-list">
-        <li class="step">
-          <span class="step-num" aria-hidden="true">01</span>
-          <div class="step-body">
-            <h3>Read the manifest</h3>
-            <p>The tool opens the pack on your device and reads <code>modrinth.index.json</code>. It shows the pack name, game version, loader, and file count.</p>
-          </div>
-        </li>
-        <li class="step">
-          <span class="step-num" aria-hidden="true">02</span>
-          <div class="step-body">
-            <h3>Download and verify</h3>
-            <p>Each listed file is fetched from the URL in the pack. It must match the SHA-512 and SHA-1 hashes before it goes into the ZIP.</p>
-          </div>
-        </li>
-        <li class="step">
-          <span class="step-num" aria-hidden="true">03</span>
-          <div class="step-body">
-            <h3>Apply overrides and pack</h3>
-            <p>Common overrides go in first. Then the client or server overrides are applied on top, and everything is saved as a standard ZIP with install notes.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-  </main>
+        <p class="section-note">A .mrpack is a ZIP that holds links and overrides, not the mod files. Renaming it to .zip only reveals those links. This tool adds the real files.</p>
+        <ol class="how-list">
+          <li>
+            <span class="how-num" aria-hidden="true">1</span>
+            <div>
+              <h3>Read the manifest</h3>
+              <p>The tool opens the pack on your device and reads <code>modrinth.index.json</code>. It shows the pack name, game version, loader, and file count.</p>
+            </div>
+          </li>
+          <li>
+            <span class="how-num" aria-hidden="true">2</span>
+            <div>
+              <h3>Download and verify</h3>
+              <p>Each listed file is fetched from the URL in the pack. It must match the SHA-512 and SHA-1 hashes before it goes into the ZIP.</p>
+            </div>
+          </li>
+          <li>
+            <span class="how-num" aria-hidden="true">3</span>
+            <div>
+              <h3>Apply overrides and pack</h3>
+              <p>Common overrides go in first. Then the client or server overrides are applied on top, and everything is saved as a standard ZIP with install notes.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
 
-  <footer class="site-footer">
-    <span>unmrpack · Everything runs locally in your browser.</span>
-    <span>Not affiliated with Modrinth or Mojang.</span>
-  </footer>
+      <section class="notes enter" aria-labelledby="notes-heading" style="--enter-index: 5">
+        <h2 id="notes-heading">Good to know</h2>
+        <ul>
+          <li><strong>Stays local.</strong> No upload. Your pack and the finished ZIP stay in this tab.</li>
+          <li><strong>Checked.</strong> Every download must match the SHA-512 and SHA-1 hashes in the manifest.</li>
+          <li><strong>Your call.</strong> Pick the client or server layout, and choose whether to include optional files.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>unmrpack</span>
+      <span>Runs entirely in your browser. Not affiliated with Modrinth or Mojang.</span>
+    </footer>
+  </div>
 
   <script src="vendor/jszip.min.js"></script>
   <script src="converter.js"></script>

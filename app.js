@@ -65,6 +65,73 @@
 
   let dragDepth = 0;
 
+  // Must match the exit animation length in styles.css (--motion-exit).
+  const SWAP_MS = 170;
+  const reduceMotion = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : { matches: false };
+  let swapTimer = null;
+
+  function stagePanels() {
+    return [els.pickStage, els.loadedPanel, els.progressPanel, els.resultPanel];
+  }
+
+  function finishLeaving() {
+    if (swapTimer) {
+      clearTimeout(swapTimer);
+      swapTimer = null;
+    }
+    stagePanels().forEach(function (panel) {
+      if (panel.classList.contains('stage-leave')) {
+        panel.hidden = true;
+        panel.classList.remove('stage-leave');
+        panel.removeAttribute('aria-hidden');
+        panel.inert = false;
+      }
+    });
+  }
+
+  // Shows one panel at a time. The old panel plays its exit animation while
+  // the new panel enters, then the old panel is hidden.
+  function showStage(next) {
+    const panels = stagePanels();
+    const current = panels.find(function (panel) {
+      return !panel.hidden && !panel.classList.contains('stage-leave');
+    });
+    finishLeaving();
+    if (current === next) {
+      next.hidden = false;
+      return;
+    }
+
+    if (current) {
+      if (reduceMotion.matches) {
+        current.hidden = true;
+      } else {
+        current.classList.add('stage-leave');
+        current.setAttribute('aria-hidden', 'true');
+        current.inert = true;
+        swapTimer = setTimeout(function () {
+          current.hidden = true;
+          current.classList.remove('stage-leave');
+          current.removeAttribute('aria-hidden');
+          current.inert = false;
+          swapTimer = null;
+        }, SWAP_MS);
+      }
+    }
+
+    panels.forEach(function (panel) {
+      if (panel !== next) panel.classList.remove('stage-enter');
+    });
+    next.classList.remove('stage-enter');
+    next.hidden = false;
+    if (!reduceMotion.matches) {
+      void next.offsetWidth;
+      next.classList.add('stage-enter');
+    }
+  }
+
   function formatBytes(value) {
     return Converter.formatBytes(value);
   }
@@ -101,7 +168,6 @@
       URL.revokeObjectURL(state.resultUrl);
       state.resultUrl = null;
     }
-    els.resultPanel.hidden = true;
     els.resultPanel.classList.remove('has-warning');
     els.downloadBtn.href = '#';
     els.downloadBtn.removeAttribute('download');
@@ -118,9 +184,7 @@
     clearMessage();
     resetResult();
     setDropLoading(false);
-    els.loadedPanel.hidden = true;
-    els.progressPanel.hidden = true;
-    els.pickStage.hidden = false;
+    showStage(els.pickStage);
     els.fileInput.value = '';
     els.optionsFieldset.disabled = false;
     els.changeFileBtn.disabled = false;
@@ -136,10 +200,7 @@
     resetResult();
     state.session = null;
     state.sourceFile = null;
-    els.loadedPanel.hidden = true;
-    els.progressPanel.hidden = true;
-    els.resultPanel.hidden = true;
-    els.pickStage.hidden = false;
+    showStage(els.pickStage);
     els.convertBtn.disabled = true;
     setDropLoading(true);
 
@@ -155,8 +216,7 @@
       if (loadId !== state.loadId) return;
       state.session = null;
       state.sourceFile = null;
-      els.loadedPanel.hidden = true;
-      els.pickStage.hidden = false;
+      showStage(els.pickStage);
       els.convertBtn.disabled = true;
       showMessage('error', (error && error.message) ? error.message : 'Could not read this pack.');
     } finally {
@@ -173,8 +233,7 @@
 
   function renderLoaded(file, session) {
     const meta = session.pack;
-    els.pickStage.hidden = true;
-    els.loadedPanel.hidden = false;
+    showStage(els.loadedPanel);
     els.loadedName.textContent = file.name;
     els.loadedSize.textContent = formatBytes(file.size) + ' · .mrpack archive';
 
@@ -285,10 +344,7 @@
 
     state.busy = true;
     state.controller = controller;
-    els.pickStage.hidden = true;
-    els.loadedPanel.hidden = true;
-    els.resultPanel.hidden = true;
-    els.progressPanel.hidden = false;
+    showStage(els.progressPanel);
     els.optionsFieldset.disabled = true;
     els.changeFileBtn.disabled = true;
     els.convertBtn.disabled = true;
@@ -312,8 +368,7 @@
       const wasCancelled = Boolean(error && error.name === 'AbortError');
       state.busy = false;
       state.controller = null;
-      els.progressPanel.hidden = true;
-      els.loadedPanel.hidden = false;
+      showStage(els.loadedPanel);
       els.optionsFieldset.disabled = false;
       els.changeFileBtn.disabled = false;
       els.convertBtn.disabled = false;
@@ -336,8 +391,7 @@
     const url = URL.createObjectURL(blob);
     state.resultUrl = url;
 
-    els.progressPanel.hidden = true;
-    els.resultPanel.hidden = false;
+    showStage(els.resultPanel);
     els.resultPanel.classList.toggle('has-warning', failCount > 0);
     els.resultTitle.textContent = failCount > 0
       ? 'ZIP ready, but some files are missing'

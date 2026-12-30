@@ -5,7 +5,8 @@
   "description": "Convert a Modrinth .mrpack modpack into a standard ZIP in your browser.",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/converter.test.js"
+    "test": "node --test test/converter.test.js",
+    "check:design": "npx impeccable detect index.html styles.css app.js"
   },
   "dependencies": {
     "jszip": "^3.10.1"

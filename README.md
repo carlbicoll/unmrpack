@@ -50,6 +50,27 @@ Run `npx vercel@latest login` first if the CLI is not signed in.
 
 The ZIP is a regular manual-install file pack. It does not install Java, Minecraft, a mod loader, or a launcher.
 
+## Design checks
+
+The page follows the Impeccable rules: a light single-accent design, 4.5:1 text contrast, no
+nested cards, and motion with a reduced-motion fallback.
+
+Check the source files:
+
+```bash
+npm run check:design
+```
+
+Check the rendered page (start `npm start` first):
+
+```bash
+npx impeccable detect http://localhost:5173/
+```
+
+`npm run check:design` calls the Impeccable tool through `npx`. The first run downloads it.
+`DESIGN.md` records the tokens and rules that the design-system checks compare against.
+`PRODUCT.md` records what the product does and for whom.
+
 ## Limits
 
 - Everything runs in the browser. The pack is not uploaded, and mod files download from the hosts listed in the manifest.
@@ -67,3 +88,12 @@ npm test
 ```
 
 The tests cover manifest parsing, side and optional filtering, hash checks, mirror fallback, override order, unsafe paths, failed downloads, and cancellation.
+
+## Files
+
+- `index.html` holds the page markup.
+- `styles.css` holds the design tokens, layout, and animations.
+- `app.js` holds the UI logic and panel transitions.
+- `converter.js` holds the `.mrpack` reading and ZIP building.
+- `DESIGN.md` holds the design tokens and rules.
+- `PRODUCT.md` holds the product facts.
