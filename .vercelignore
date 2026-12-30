@@ -1,0 +1,12 @@
+node_modules/
+test/
+.vercel/
+.chrome-preview/
+.preview-*
+.env*
+server.js
+package.json
+package-lock.json
+README.md
+.gitignore
+.vercelignore
